@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="https://assets.adobedtm.com/e72b4113c11a/e59211468bd0/launch-8de18768d59b.min.js" async></script>
+     <script src="datalayerEDDL.js"></script>
+    <title>Login - Remarkable template</title>
+    <meta property="og:title" content="Login - Remarkable template" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta property="twitter:card" content="summary_large_image" />
+
+    <style data-tag="reset-style-sheet">
+      html {  line-height: 1.15;}body {  margin: 0;}* {  box-sizing: border-box;  border-width: 0;  border-style: solid;  -webkit-font-smoothing: antialiased;}p,li,ul,pre,div,h1,h2,h3,h4,h5,h6,figure,blockquote,figcaption {  margin: 0;  padding: 0;}button {  background-color: transparent;}button,input,optgroup,select,textarea {  font-family: inherit;  font-size: 100%;  line-height: 1.15;  margin: 0;}button,select {  text-transform: none;}button,[type="button"],[type="reset"],[type="submit"] {  -webkit-appearance: button;  color: inherit;}button::-moz-focus-inner,[type="button"]::-moz-focus-inner,[type="reset"]::-moz-focus-inner,[type="submit"]::-moz-focus-inner {  border-style: none;  padding: 0;}button:-moz-focus,[type="button"]:-moz-focus,[type="reset"]:-moz-focus,[type="submit"]:-moz-focus {  outline: 1px dotted ButtonText;}a {  color: inherit;  text-decoration: inherit;}input {  padding: 2px 4px;}img {  display: block;}details {  display: block;  margin: 0;  padding: 0;}summary::-webkit-details-marker {  display: none;}[data-thq="accordion"] [data-thq="accordion-content"] {  max-height: 0;  overflow: hidden;  transition: max-height 0.3s ease-in-out;  padding: 0;}[data-thq="accordion"] details[data-thq="accordion-trigger"][open] + [data-thq="accordion-content"] {  max-height: 1000vh;}details[data-thq="accordion-trigger"][open] summary [data-thq="accordion-icon"] {  transform: rotate(180deg);}html { scroll-behavior: smooth  }
+    </style>
+    <style data-tag="default-style-sheet">
+      html {
+        font-family: Lora;
+        font-size: 16px;
+      }
+
+      body {
+        font-weight: 400;
+        font-style:normal;
+        text-decoration: none;
+        text-transform: none;
+        letter-spacing: normal;
+        line-height: 1.15;
+        color: var(--dl-color-gray-black);
+        background: var(--dl-color-gray-white);
+
+        fill: var(--dl-color-gray-black);
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/animate.css@4.1.1/animate.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&amp;display=swap"
+      data-tag="font"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&amp;display=swap"
+      data-tag="font"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@teleporthq/teleport-custom-scripts/dist/style.css"
+    />
+    <!--This is the head section-->
+    <!-- <style> ... </style> -->
+  </head>
+  <body>
+    <link rel="stylesheet" href="./style.css" />
+    <div>
+      <link href="./get-quote-form-page.css" rel="stylesheet" />
+      <link href="./login-page.css" rel="stylesheet" />
+
+      <div class="get-quote-form-page-container">
+        <header class="get-quote-form-page-header">
+          <header
+            data-thq="thq-navbar"
+            class="get-quote-form-page-navbar-interactive"
+          >
+            <div class="get-quote-form-page-branding1">
+              <a href="index.html" class="get-quote-form-page-navlink">
+                Remarkable
+              </a>
+              <svg viewBox="0 0 1024 1024" class="get-quote-form-page-icon10">
+                <path d="M128 128h768v768h-768z"></path>
+              </svg>
+              <span class="get-quote-form-page-text10">Remarkable</span>
+            </div>
+            <div
+              data-thq="thq-navbar-nav"
+              data-role="Nav"
+              class="get-quote-form-page-desktop-menu"
+            >
+              <nav class="get-quote-form-page-links1">
+                <button class="get-quote-form-page-button1 button" id="cta_1" onclick="updatebuttonclick(this.id)">
+                  <a href="our-offer-page.html" class="home-navlink2">
+                    Our offers
+                  </a>
+                </button>
+                <button class="get-quote-form-page-button2 button" id="cta_2" onclick="updatebuttonclick(this.id)">
+                  <a href="get-quote-form-page.html" class="home-navlink3">
+                    Get a fast quote
+                  </a>
+                </button>
+                <!--Login / Logout, rendered by renderAuthNav() in datalayerEDDL.js-->
+                <span
+                  data-auth-nav
+                  data-button-class="get-quote-form-page-button2"
+                ></span>
+                <button class="get-quote-form-page-button3 button">Menu</button>
+              </nav>
+            </div>
+            <div
+              data-thq="thq-burger-menu"
+              class="get-quote-form-page-burger-menu"
+            >
+              <img
+                alt="image"
+                src="public/group%202084%5B1%5D.svg"
+                class="get-quote-form-page-hamburger"
+              />
+            </div>
+            <div
+              data-thq="thq-mobile-menu"
+              class="get-quote-form-page-mobile-menu"
+            >
+              <div class="get-quote-form-page-top">
+                <div class="get-quote-form-page-branding2">
+                  <span class="get-quote-form-page-text13">Remarkable</span>
+                  <svg
+                    viewBox="0 0 1024 1024"
+                    class="get-quote-form-page-icon12"
+                  >
+                    <path d="M128 128h768v768h-768z"></path>
+                  </svg>
+                  <span class="get-quote-form-page-text14">Remarkable</span>
+                </div>
+                <div
+                  data-thq="thq-close-menu"
+                  class="get-quote-form-page-menu-close"
+                >
+                  <svg
+                    viewBox="0 0 1024 1024"
+                    class="get-quote-form-page-icon14"
+                  >
+                    <path
+                      d="M810 274l-238 238 238 238-60 60-238-238-238 238-60-60 238-238-238-238 60-60 238 238 238-238z"
+                    ></path>
+                  </svg>
+                </div>
+              </div>
+              <nav class="get-quote-form-page-links2">
+                <button class="get-quote-form-page-button4 button">
+                  <span>Our offers</span>
+                </button>
+                <button class="get-quote-form-page-button5 button">
+                  <span>Get a fast quote</span>
+                </button>
+                <button class="get-quote-form-page-button6 button">Menu</button>
+              </nav>
+            </div>
+          </header>
+        </header>
+
+        <contact-form3-wrapper class="get-quote-form-page-component1">
+          <!--ContactForm3 component-->
+          <div class="contact-form3-contact9 thq-section-padding">
+            <div
+              class="thq-section-max-width thq-flex-row contact-form3-max-width"
+            >
+              <img
+                alt="Image1"
+                src="https://images.unsplash.com/photo-1730894750238-3422737a258f?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3w5MTMyMXwwfDF8cmFuZG9tfHx8fHx8fHx8MTc1NTAxMTM2NXw&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1080"
+                class="contact-form3-image1 thq-img-ratio-4-3"
+              />
+              <div class="contact-form3-content1 thq-flex-column">
+                <div class="contact-form3-section-title thq-card">
+                  <span class="thq-body-small">Welcome to Remarkable</span>
+                  <div class="contact-form3-content2">
+                    <h2 class="thq-heading-2">Login</h2>
+                    <span class="thq-body-small">
+                      Tell us who you are so we can tailor your experience.
+                      Enter your email first &mdash; if we already know you,
+                      we will sign you straight in.
+                    </span>
+                  </div>
+                </div>
+                <iframe
+                  name="hidden_iframe"
+                  style="display:none;"
+                  id="form_login"
+                ></iframe>
+                <!--action is set from LOGIN_ENDPOINT in datalayerEDDL.js-->
+                <form
+                  class="thq-card"
+                  id="loginForm"
+                  method="POST"
+                  target="hidden_iframe"
+                >
+                  <input
+                    type="hidden"
+                    name="action"
+                    id="login-action"
+                    value="signup"
+                  />
+                  <p
+                    id="login-welcome"
+                    class="login-page-welcome thq-body-small"
+                    style="display:none;"
+                  ></p>
+                  <div class="contact-form3-input2">
+                    <label for="contact-form-3-email" class="thq-body-small">
+                      Email
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      id="contact-form-3-email"
+                      required="true"
+                      placeholder="Email"
+                      class="thq-input"
+                    />
+                  </div>
+                  <div id="login-details" class="login-page-details">
+                    <div class="contact-form3-input1">
+                      <label for="login-first-name" class="thq-body-small">
+                        First name
+                      </label>
+                      <input
+                        type="text"
+                        name="firstName"
+                        id="login-first-name"
+                        required="true"
+                        placeholder="First name"
+                        class="thq-input"
+                      />
+                    </div>
+                    <div class="contact-form3-input1">
+                      <label for="login-last-name" class="thq-body-small">
+                        Last name
+                      </label>
+                      <input
+                        type="text"
+                        name="lastName"
+                        id="login-last-name"
+                        required="true"
+                        placeholder="Last name"
+                        class="thq-input"
+                      />
+                    </div>
+                    <div class="contact-form3-input1">
+                      <label for="login-title" class="thq-body-small">
+                        Title
+                      </label>
+                      <input
+                        type="text"
+                        name="title"
+                        id="login-title"
+                        placeholder="Title"
+                        class="thq-input"
+                      />
+                    </div>
+                    <div class="contact-form3-input1">
+                      <label for="login-organization" class="thq-body-small">
+                        Organization
+                      </label>
+                      <input
+                        type="text"
+                        name="organization"
+                        id="login-organization"
+                        placeholder="Organization"
+                        class="thq-input"
+                      />
+                    </div>
+                    <div class="contact-form3-checkbox1">
+                      <input
+                        type="checkbox"
+                        id="login-marketing"
+                        name="marketingOptIn"
+                        class="thq-checkbox"
+                      />
+                      <label
+                        for="login-marketing"
+                        class="contact-form3-text16 thq-body-small"
+                      >
+                        I accept to recieve newsletter or subscription emails
+                      </label>
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="contact-form3-button thq-button-filled"
+                    id="cta_login" onclick="updatebuttonclick(this.id)"
+                  >
+                    <span class="thq-body-small" id="login-submit-label">
+                      Sign up
+                    </span>
+                  </button>
+                </form>
+                <div
+                  id="loadingMessage"
+                  class="login-page-loading"
+                  style="display:none;"
+                >
+                  Submitting form, please wait...
+                </div>
+              </div>
+            </div>
+          </div>
+        </contact-form3-wrapper>
+
+        <footer-wrapper class="footer-wrapper">
+          <!--Footer component-->
+          <footer class="footer-footer">
+            <div class="footer-information">
+              <div class="footer-content">
+                <div class="footer-header">
+                  <branding-wrapper class="branding-wrapper">
+                    <!--Branding component-->
+                    <div class="branding-branding">
+                      <span class="branding-text1">
+                        <span>Remarkable</span>
+                      </span>
+                      <svg viewBox="0 0 1024 1024" class="branding-icon1">
+                        <path d="M128 128h768v768h-768z"></path>
+                      </svg>
+                      <span class="branding-text2">
+                        <span>Remarkable</span>
+                      </span>
+                    </div>
+                  </branding-wrapper>
+                  <p class="footer-text10">
+                    <span>
+                      Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                      sed do eiusmod tempor incididunt ut labore et dolore magna
+                      aliquat enim ad minim veniam, quis nostrud exercitation
+                      ullamco laboris nisi.
+                    </span>
+                  </p>
+                </div>
+                <div class="footer-contact-list">
+                  <div class="footer-contact1">
+                    <img
+                      alt="image"
+                      src="public/group%201639.svg"
+                      class="footer-image1"
+                    />
+                    <span class="footer-text11">
+                      <span>office@remarkable.template</span>
+                    </span>
+                  </div>
+                  <div class="footer-contact2">
+                    <img
+                      alt="image"
+                      src="public/group%201640.svg"
+                      class="footer-image2"
+                    />
+                    <span class="footer-text12">
+                      <span>+0 222.345.987</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <span class="footer-copyright">
+                <span>©2022 Product Calgary. All Rights Reserved.</span>
+              </span>
+            </div>
+            <div class="footer-links">
+              <div class="footer-column1">
+                <span class="link"><span>About</span></span>
+                <span class="link"><span>Training</span></span>
+                <span class="link"><span>Events</span></span>
+                <span class="link"><span>Membership</span></span>
+                <span class="link"><span>Blog</span></span>
+                <span class="link"><span>Contact</span></span>
+              </div>
+              <div class="footer-column2">
+                <span class="link"><span>Linkedin</span></span>
+                <span class="link"><span>Instagram</span></span>
+                <span class="link"><span>Twitter</span></span>
+                <span class="link"><span>Facebook</span></span>
+              </div>
+            </div>
+          </footer>
+        </footer-wrapper>
+      </div>
+    </div>
+    <script
+      defer=""
+      src="https://unpkg.com/@teleporthq/teleport-custom-scripts"
+    ></script>
+  </body>
+</html>
