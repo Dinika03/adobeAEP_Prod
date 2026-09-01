@@ -1,8 +1,7 @@
 window.EDDLdataLayer = window.EDDLdataLayer || [];
 
-// Google Apps Script web app backing login-page.html.
-// REPLACE with the /exec URL once the script in apps-script/login-signup.gs is deployed.
-const LOGIN_ENDPOINT = "REPLACE_WITH_APPS_SCRIPT_EXEC_URL";
+// Google Apps Script web app backing login-page.html (apps-script/login-signup.gs).
+const LOGIN_ENDPOINT = "https://script.google.com/macros/s/AKfycbzVg-mrYneCe4pjXKD44hAccLozUhVEfhog3evKJo-5Pyo8ewxrfXw_LyICiB7K67sC/exec";
 
 const REMARKET_PROFILE_KEY = "remarketProfile";
 const REMARKET_EMAIL_KEY = "remarketEmail"; // read by the Launch "Email" data element
@@ -278,11 +277,6 @@ function initLoginPage(){
   const loadingMessage = document.getElementById("loadingMessage");
   const iframe = document.querySelector('iframe[name="hidden_iframe"]');
 
-  if (LOGIN_ENDPOINT.indexOf("REPLACE_WITH") === 0) {
-    console.error(
-      "datalayerEDDL.js: LOGIN_ENDPOINT is still a placeholder. Deploy apps-script/login-signup.gs and paste its /exec URL."
-    );
-  }
   form.action = LOGIN_ENDPOINT;
 
   let submitted = false;
