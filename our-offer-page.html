@@ -95,6 +95,11 @@
                     Get a fast quote
                   </a>
                 </button>
+                <!--Login / Logout, rendered by renderAuthNav() in datalayerEDDL.js-->
+                <span
+                  data-auth-nav
+                  data-button-class="our-offer-page-button2"
+                ></span>
                 <button class="our-offer-page-button3 button">Menu</button>
               </nav>
             </div>
@@ -467,7 +472,7 @@
             </div>
           </div>
         </features24-wrapper>
-        <a href="get-quote-form-page.html" class="our-offer-page-navlink3" id="cta_6" onclick="updatebuttonclick(this.id)">
+        <a href="get-quote-form-page.html" class="our-offer-page-navlink3" id="cta_19" onclick="updatebuttonclick(this.id)">
           <cta26-wrapper class="our-offer-page-component3">
             <!--CTA26 component-->
             <div class="thq-section-padding">
@@ -638,28 +643,17 @@
                     </p>
                   </div>
                 </div>
+                <!--Filters the cards below; see switchPricingTab() in datalayerEDDL.js-->
                 <div class="pricing14-tabs">
                   <button
                     class="pricing14-button10 thq-button-animated thq-button-filled"
-                    id="cta_9" onclick="updatebuttonclick(this.id)"
+                    id="cta_9" onclick="switchPricingTab('monthly', this.id, event)"
                   >
                     <span class="thq-body-small">Monthly</span>
                   </button>
                   <button
-                    class="pricing14-button11 thq-button-outline thq-button-animated"
-                    id="cta_10" onclick="updatebuttonclick(this.id)"
-                  >
-                    <span class="thq-body-small">Monthly</span>
-                  </button>
-                  <button
-                    class="pricing14-button12 thq-button-animated thq-button-filled"
-                    id="cta_11" onclick="updatebuttonclick(this.id)"
-                  >
-                    <span class="thq-body-small">Yearly</span>
-                  </button>
-                  <button
-                    class="pricing14-button13 thq-button-outline thq-button-animated"
-                    id="cta_12" onclick="updatebuttonclick(this.id)"
+                    class="pricing14-button13 thq-button-animated thq-button-outline"
+                    id="cta_12" onclick="switchPricingTab('yearly', this.id, event)"
                   >
                     <span class="thq-body-small">Yearly</span>
                   </button>
@@ -737,7 +731,8 @@
                     </div>
                     <button
                       class="pricing14-button14 thq-button-outline thq-button-animated"
-                      id="cta_13" onclick="updatebuttonclick(this.id)"
+                      id="cta_13" data-plan="basic" data-billing="monthly"
+                      onclick="updatebuttonclick(this.id)"
                     >
                       <span class="thq-body-small">
                         <fragment class="our-offer-page-fragment32">
@@ -834,11 +829,14 @@
                     </div>
                     <button
                       class="pricing14-button15 thq-button-animated thq-button-filled"
-                      id="cta_14" onclick="updatebuttonclick(this.id)"
+                      id="cta_14" data-plan="business" data-billing="monthly"
+                      onclick="updatebuttonclick(this.id)"
                     >
                       <span class="thq-body-small">
                         <fragment class="our-offer-page-fragment44">
-                          <span class="our-offer-page-text140">Get quote</span>
+                          <span class="our-offer-page-text140">
+                            Subscribe now
+                          </span>
                         </fragment>
                       </span>
                     </button>
@@ -943,12 +941,13 @@
                     </div>
                     <button
                       class="pricing14-button16 thq-button-animated thq-button-filled"
-                      id="cta_15" onclick="updatebuttonclick(this.id)"
+                      id="cta_15" data-plan="enterprise" data-billing="monthly"
+                      onclick="updatebuttonclick(this.id)"
                     >
                       <span class="thq-body-small">
                         <fragment class="our-offer-page-fragment30">
                           <span class="our-offer-page-text126">
-                            Book a call
+                            Subscribe now
                           </span>
                         </fragment>
                       </span>
@@ -1026,12 +1025,13 @@
                     </div>
                     <button
                       class="pricing14-button17 thq-button-outline thq-button-animated"
-                      id="cta_16" onclick="updatebuttonclick(this.id)"
+                      id="cta_16" data-plan="basic" data-billing="yearly"
+                      onclick="updatebuttonclick(this.id)"
                     >
                       <span class="thq-body-small">
                         <fragment class="our-offer-page-fragment43">
                           <span class="our-offer-page-text139">
-                            Get started
+                            Subscribe now
                           </span>
                         </fragment>
                       </span>
@@ -1121,12 +1121,13 @@
                     </div>
                     <button
                       class="pricing14-button18 thq-button-animated thq-button-filled"
-                      id="cta_16" onclick="updatebuttonclick(this.id)"
+                      id="cta_17" data-plan="business" data-billing="yearly"
+                      onclick="updatebuttonclick(this.id)"
                     >
                       <span class="thq-body-small">
                         <fragment class="our-offer-page-fragment50">
                           <span class="our-offer-page-text146">
-                            Get started
+                            Subscribe now
                           </span>
                         </fragment>
                       </span>
@@ -1230,11 +1231,13 @@
                     </div>
                     <button
                       class="pricing14-button19 thq-button-animated thq-button-filled"
+                      id="cta_18" data-plan="enterprise" data-billing="yearly"
+                      onclick="updatebuttonclick(this.id)"
                     >
                       <span class="thq-body-small">
                         <fragment class="our-offer-page-fragment77">
                           <span class="our-offer-page-text173">
-                            Get started
+                            Subscribe now
                           </span>
                         </fragment>
                       </span>

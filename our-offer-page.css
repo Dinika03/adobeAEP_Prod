@@ -832,9 +832,10 @@
   align-items: flex-start;
 }
  
+/* The two tab buttons only carry geometry - colour comes from the
+   thq-button-filled / thq-button-outline classes that switchPricingTab() swaps. */
 .pricing14-button10 {
   gap: var(--dl-layout-space-halfunit);
-  color: var(--dl-color-theme-neutral-light);
   width: 120px;
   height: 60px;
   border-top-left-radius: var(--dl-layout-radius-buttonradius);
@@ -842,29 +843,7 @@
   border-bottom-left-radius: var(--dl-layout-radius-buttonradius);
   border-bottom-right-radius: 0;
 }
- 
-.pricing14-button11 {
-  gap: var(--dl-layout-space-halfunit);
-  width: 120px;
-  height: 60px;
-  border-style: solid;
-  border-top-left-radius: var(--dl-layout-radius-buttonradius);
-  border-top-right-radius: 0;
-  border-bottom-left-radius: var(--dl-layout-radius-buttonradius);
-  border-bottom-right-radius: 0;
-}
- 
-.pricing14-button12 {
-  gap: var(--dl-layout-space-halfunit);
-  color: var(--dl-color-theme-neutral-light);
-  width: 120px;
-  height: 60px;
-  border-top-left-radius: 0;
-  border-top-right-radius: var(--dl-layout-radius-buttonradius);
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: var(--dl-layout-radius-buttonradius);
-}
- 
+
 .pricing14-button13 {
   gap: var(--dl-layout-space-halfunit);
   width: 120px;

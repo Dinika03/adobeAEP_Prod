@@ -1,0 +1,18 @@
+/* Login page - the layout reuses the contact-form3 component from
+   get-quote-form-page.css; only these few extras are page specific. */
+
+.login-page-details {
+  gap: var(--dl-layout-space-oneandhalfunits);
+  display: flex;
+  align-self: stretch;
+  flex-direction: column;
+}
+
+.login-page-welcome {
+  color: var(--dl-color-theme-primary1);
+  font-weight: bold;
+}
+
+.login-page-loading {
+  padding-top: var(--dl-layout-space-unit);
+}
