@@ -333,22 +333,26 @@
 				<div id="loadingMessage" style="display:none;">Submitting form, please wait...</div>
 
 				<script>
-				  const form = document.getElementById('getQuoteForm');
-				  const loadingMessage = document.getElementById('loadingMessage');
-				  const iframe = document.querySelector('iframe[name="hidden_iframe"]');
-					
-				
-				  form.addEventListener('submit', () => {
-				    loadingMessage.style.display = 'block'; // show loading immediately
-					
-				  });
-				
-				  iframe.onload = function() {
-					updateFormSubmissionEvent(iframe.id);
-					setTimeout(function() {
-					    window.location.href = 'https://remarketabletemplateaepdinika.netlify.app/thank-you-page.html';
-					  }, 1500);
-				  };
+ 				 const form = document.getElementById('getQuoteForm');
+				 const loadingMessage = document.getElementById('loadingMessage');
+  				 const iframe = document.querySelector('iframe[name="hidden_iframe"]');
+
+ 				 let formSubmitted = false;
+
+  				 form.addEventListener('submit', function () {
+   					 formSubmitted = true;
+    				loadingMessage.style.display = 'block';
+ 				 });
+
+ 				 iframe.addEventListener('load', function () {
+  				  if (!formSubmitted) return; // Ignore initial about:blank load
+
+   					 formSubmitted = false;
+    				 updateFormSubmissionEvent(iframe.id);
+    				 setTimeout(function () {
+      					window.location.href = 'https://remarketabletemplateaepdinika.netlify.app/thank-you-page.html';
+   					 }, 1500);
+ 					 });
 				</script>
                 </div>
               </div>
