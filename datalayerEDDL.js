@@ -5,6 +5,7 @@ const LOGIN_ENDPOINT = "https://script.google.com/macros/s/AKfycbzVg-mrYneCe4pjX
 
 const REMARKET_PROFILE_KEY = "remarketProfile";
 const REMARKET_EMAIL_KEY = "remarketEmail"; // read by the Launch "Email" data element
+const REMARKET_GUID_KEY = "remarketGuid";   // read by the Launch "GUID" data element
 
 document.addEventListener("DOMContentLoaded", function() {
   window.EDDLdataLayer.push({
@@ -63,8 +64,76 @@ function updateElementClick(el){
       }
     });
 }
+//updated on 31dec
+function generateGuid() {
+  if (window.crypto && typeof window.crypto.randomUUID === "function") {
+    return window.crypto.randomUUID();
+  }
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+    const r = Math.random() * 16 | 0;
+    return (c === "x" ? r : (r & 0x3 | 0x8)).toString(16);
+  });
+}
 
-function updateFormSubmissionEvent(id){
+function updateFormSubmissionEvent(id, guid, hashedEmail) {
+  const userIdentity = {
+    guid: guid || sessionStorage.getItem(REMARKET_GUID_KEY) || "",
+    hashedEmail: hashedEmail || sessionStorage.getItem(REMARKET_EMAIL_KEY) || "",
+    authState: getRemarketProfile() ? "authenticated" : "ambiguous"
+  };
+
+  window.EDDLdataLayer.push({
+    event: "email_submit",
+    user: userIdentity,
+    eventInfo: {
+      eventName: "email submit - get your quote",
+      eventAction: "email submitted",
+      eventType: "email",
+      formId: id || ""
+    }
+  });
+
+  window.EDDLdataLayer.push({
+    event: "form_complete",
+    user: userIdentity,
+    eventInfo: {
+      eventName: "form completed - get your quote",
+      eventAction: "form completed",
+      eventType: "form",
+      formId: id || ""
+    }
+  });
+}
+
+function updateLoginSubmissionEvent(guid, hashedEmail) {
+  const userIdentity = {
+    guid: guid || sessionStorage.getItem(REMARKET_GUID_KEY) || "",
+    hashedEmail: hashedEmail || sessionStorage.getItem(REMARKET_EMAIL_KEY) || "",
+    authState: "authenticated"
+  };
+
+  window.EDDLdataLayer.push({
+    event: "email_submit",
+    user: userIdentity,
+    eventInfo: {
+      eventName: "email submit - login",
+      eventAction: "email submitted",
+      eventType: "email"
+    }
+  });
+
+  window.EDDLdataLayer.push({
+    event: "form_complete",
+    user: userIdentity,
+    eventInfo: {
+      eventName: "form completed - login",
+      eventAction: "form completed",
+      eventType: "form"
+    }
+  });
+}
+
+/*function updateFormSubmissionEvent(id){
 
      window.EDDLdataLayer.push({
           event: "email_submit",
@@ -103,7 +172,7 @@ function updateLoginSubmissionEvent(){
             eventType: "form"
           }
         });
-}
+}*/ 
 
 
 /* ------------------------------------------------------------------
@@ -142,6 +211,7 @@ function clearRemarketSession(){
     sessionStorage.removeItem(REMARKET_PROFILE_KEY);
     // Also drop the hash, so Alloy stops sending an authenticated identity.
     sessionStorage.removeItem(REMARKET_EMAIL_KEY);
+    sessionStorage.removeItem(REMARKET_GUID_KEY); //updated on 31 dec
   } catch (err) {
     console.warn("Could not clear the login session:", err);
   }
@@ -260,8 +330,146 @@ function setPricingTabActive(tab, active){
 /* ------------------------------------------------------------------
    Login page
    ------------------------------------------------------------------ */
-
 function initLoginPage(){
+  const form = document.getElementById("loginForm");
+  if (!form) {
+    return;
+  }
+
+  const emailField = document.getElementById("contact-form-3-email");
+  const firstNameField = document.getElementById("login-first-name");
+  const lastNameField = document.getElementById("login-last-name");
+  const actionField = document.getElementById("login-action");
+  const details = document.getElementById("login-details");
+  const welcome = document.getElementById("login-welcome");
+  const submitLabel = document.getElementById("login-submit-label");
+  const loadingMessage = document.getElementById("loadingMessage");
+  const iframe = document.querySelector('iframe[name="hidden_iframe"]');
+
+  form.action = LOGIN_ENDPOINT;
+
+  // Hidden guid field so Apps Script saves the same UUID on new signups
+  let guidField = form.querySelector('input[name="guid"]');
+  if (!guidField) {
+    guidField = document.createElement("input");
+    guidField.type = "hidden";
+    guidField.name = "guid";
+    form.appendChild(guidField);
+  }
+
+  let submitted = false;
+  let latestLookup = 0;
+  let autofilledFirstName = "";
+  let currentGuid = "";
+  let currentHashedEmail = "";
+
+  function showSignupState(){
+    if (welcome) {
+      welcome.textContent = "";
+      welcome.style.display = "none";
+    }
+    details.style.display = "";
+    firstNameField.required = true;
+    lastNameField.required = true;
+    if (autofilledFirstName && firstNameField.value === autofilledFirstName) {
+      firstNameField.value = "";
+    }
+    autofilledFirstName = "";
+    currentGuid = "";
+    guidField.value = "";
+    actionField.value = "signup";
+    submitLabel.textContent = "Sign up";
+  }
+
+  function showReturningState(firstName, guid){
+    if (welcome) {
+      welcome.textContent = "Welcome back, " + firstName + ".";
+      welcome.style.display = "";
+    }
+    details.style.display = "none";
+    firstNameField.required = false;
+    lastNameField.required = false;
+    firstNameField.value = firstName;
+    autofilledFirstName = firstName;
+    currentGuid = guid || "";
+    guidField.value = currentGuid;
+    actionField.value = "login";
+    submitLabel.textContent = "Log in";
+  }
+
+  emailField.addEventListener("blur", function(){
+    const value = emailField.value.trim();
+    if (!value || value.indexOf("@") === -1) {
+      showSignupState();
+      return;
+    }
+
+    const token = ++latestLookup;
+    hashEmailSHA256(value).then(function(hash){
+      currentHashedEmail = hash;
+      lookupKnownUser(hash, function(result){
+        if (token !== latestLookup) {
+          return;
+        }
+        if (result && result.found && result.firstName) {
+          showReturningState(result.firstName, result.guid);
+        } else {
+          showSignupState();
+        }
+      });
+    }).catch(function(err){
+      console.warn("Email lookup skipped:", err);
+      showSignupState();
+    });
+  });
+
+  form.addEventListener("submit", function(){
+    submitted = true;
+    if (loadingMessage) {
+      loadingMessage.style.display = "block";
+    }
+
+    if (!currentGuid) {
+      currentGuid = generateGuid();
+    }
+    guidField.value = currentGuid;
+
+    const email = emailField.value.trim();
+    setRemarketProfile({
+      guid: currentGuid,
+      firstName: (firstNameField.value || "").trim(),
+      email: email
+    });
+    sessionStorage.setItem(REMARKET_GUID_KEY, currentGuid);
+
+    hashEmailSHA256(email).then(function(hash){
+      currentHashedEmail = hash;
+      sessionStorage.setItem(REMARKET_EMAIL_KEY, hash);
+    }).catch(function(err){
+      console.warn("Could not hash the email for the AEP identity:", err);
+    });
+  });
+
+  iframe.addEventListener("load", function(){
+    if (!submitted) {
+      return; // ignore initial about:blank load
+    }
+    submitted = false;
+
+    const guid = currentGuid || sessionStorage.getItem(REMARKET_GUID_KEY) || "";
+    const hashedEmail = currentHashedEmail || sessionStorage.getItem(REMARKET_EMAIL_KEY) || "";
+
+    updateLoginSubmissionEvent(guid, hashedEmail);
+    renderAuthNav();
+    setTimeout(function(){
+      window.location.href = "index.html";
+    }, 1500);
+  });
+
+  showSignupState();
+}
+
+/*function initLoginPage(){
   const form = document.getElementById("loginForm");
   if (!form) {
     return;
@@ -374,7 +582,7 @@ function initLoginPage(){
   });
 
   showSignupState();
-}
+}*/
 
 // JSONP: Apps Script /exec redirects to script.googleusercontent.com, which makes
 // a cross-origin fetch unreliable, so the response is loaded as a script instead.
