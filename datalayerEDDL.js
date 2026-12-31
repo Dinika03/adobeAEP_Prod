@@ -6,29 +6,48 @@ const LOGIN_ENDPOINT = "https://script.google.com/macros/s/AKfycbzVg-mrYneCe4pjX
 const REMARKET_PROFILE_KEY = "remarketProfile";
 const REMARKET_EMAIL_KEY = "remarketEmail"; // read by the Launch "Email" data element
 const REMARKET_GUID_KEY = "remarketGuid";   // read by the Launch "GUID" data element
+const REMARKET_GUID_COOKIE = "remarketGuid";
+
+function setGuidCookie(guid, days) {
+  if (!guid) return;
+  const maxAge = (days || 365) * 24 * 60 * 60;
+  document.cookie =
+    REMARKET_GUID_COOKIE + "=" + encodeURIComponent(guid) +
+    "; path=/; max-age=" + maxAge + "; SameSite=Lax";
+}
+
+function getGuidCookie() {
+  const match = document.cookie.match(
+    new RegExp("(?:^|; )" + REMARKET_GUID_COOKIE + "=([^;]*)")
+  );
+  return match ? decodeURIComponent(match[1]) : "";
+}
 
 document.addEventListener("DOMContentLoaded", function () {
   const profile = getRemarketProfile();
-  const guid = (profile && profile.guid) || sessionStorage.getItem(REMARKET_GUID_KEY) || "";
   const isAuthenticated = Boolean(profile && profile.email);
+  const guid =
+    (profile && profile.guid) ||
+    sessionStorage.getItem(REMARKET_GUID_KEY) ||
+    getGuidCookie() ||
+    "";
 
-  const pageviewPayload = {
+  const userPayload = {
+    authState: isAuthenticated ? "authenticated" : "anonymous"
+  };
+
+  if (guid) {
+    userPayload.guid = guid;
+  }
+
+  window.EDDLdataLayer.push({
     event: "pageview",
     page: {
       pageName: document.title,
       url: window.location.href
     },
-    user: isAuthenticated
-      ? {
-          authState: "authenticated",
-          guid: guid
-        }
-      : {
-          authState: "anonymous"
-        }
-  };
-
-  window.EDDLdataLayer.push(pageviewPayload);
+    user: userPayload
+  });
 
   renderAuthNav();
   prefillQuoteEmail();
@@ -454,6 +473,7 @@ function initLoginPage(){
       email: email
     });
     sessionStorage.setItem(REMARKET_GUID_KEY, currentGuid);
+    setGuidCookie(currentGuid, 365);
 
     hashEmailSHA256(email).then(function(hash){
       currentHashedEmail = hash;
