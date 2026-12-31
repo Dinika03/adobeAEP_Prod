@@ -7,15 +7,37 @@ const REMARKET_PROFILE_KEY = "remarketProfile";
 const REMARKET_EMAIL_KEY = "remarketEmail"; // read by the Launch "Email" data element
 const REMARKET_GUID_KEY = "remarketGuid";   // read by the Launch "GUID" data element
 
-document.addEventListener("DOMContentLoaded", function() {
-  window.EDDLdataLayer.push({
+document.addEventListener("DOMContentLoaded", function () {
+  const profile = getRemarketProfile();
+  const guid = (profile && profile.guid) || sessionStorage.getItem(REMARKET_GUID_KEY) || "";
+  const hashedEmail = sessionStorage.getItem(REMARKET_EMAIL_KEY) || "";
+
+  const pageviewPayload = {
     event: "pageview",
     page: {
       pageName: document.title,
-      url: window.location.href,
+      url: window.location.href
     }
+  };
 
-  });
+  if (profile && profile.email) {
+    pageviewPayload.user = {
+      authState: "authenticated",
+      guid: guid,
+      hashedEmail: hashedEmail,
+      firstName: profile.firstName || "",
+      lastName: profile.lastName || "",
+      email: profile.email || "",
+      title: profile.title || "",
+      organization: profile.organization || ""
+    };
+  } else {
+    pageviewPayload.user = {
+      authState: "anonymous"
+    };
+  }
+
+  window.EDDLdataLayer.push(pageviewPayload);
 
   renderAuthNav();
   prefillQuoteEmail();
