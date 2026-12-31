@@ -10,32 +10,23 @@ const REMARKET_GUID_KEY = "remarketGuid";   // read by the Launch "GUID" data el
 document.addEventListener("DOMContentLoaded", function () {
   const profile = getRemarketProfile();
   const guid = (profile && profile.guid) || sessionStorage.getItem(REMARKET_GUID_KEY) || "";
-  const hashedEmail = sessionStorage.getItem(REMARKET_EMAIL_KEY) || "";
+  const isAuthenticated = Boolean(profile && profile.email);
 
   const pageviewPayload = {
     event: "pageview",
     page: {
       pageName: document.title,
       url: window.location.href
-    }
+    },
+    user: isAuthenticated
+      ? {
+          authState: "authenticated",
+          guid: guid
+        }
+      : {
+          authState: "anonymous"
+        }
   };
-
-  if (profile && profile.email) {
-    pageviewPayload.user = {
-      authState: "authenticated",
-      guid: guid,
-      hashedEmail: hashedEmail,
-      firstName: profile.firstName || "",
-      lastName: profile.lastName || "",
-      email: profile.email || "",
-      title: profile.title || "",
-      organization: profile.organization || ""
-    };
-  } else {
-    pageviewPayload.user = {
-      authState: "anonymous"
-    };
-  }
 
   window.EDDLdataLayer.push(pageviewPayload);
 
