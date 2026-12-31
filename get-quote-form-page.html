@@ -331,8 +331,58 @@
                     </button>
                   </form>
 				<div id="loadingMessage" style="display:none;">Submitting form, please wait...</div>
-
 				<script>
+  					const form = document.getElementById('getQuoteForm');
+  					const loadingMessage = document.getElementById('loadingMessage');
+  					const iframe = document.querySelector('iframe[name="hidden_iframe"]');
+
+ 					 // Hidden guid field in case your Get-a-Quote Apps Script also logs it
+  					let guidField = form.querySelector('input[name="guid"]');
+  					if (!guidField) {
+   						 guidField = document.createElement('input');
+    					 guidField.type = 'hidden';
+    					 guidField.name = 'guid';
+   						 form.appendChild(guidField);
+  					}
+
+  					let formSubmitted = false;
+  					let quoteGuid = '';
+  					let quoteHashedEmail = '';
+
+  				    form.addEventListener('submit', function () {
+   						 formSubmitted = true;
+    					 loadingMessage.style.display = 'block';
+
+    					// Reuse existing session GUID if logged in, otherwise generate a new one
+  					    quoteGuid = sessionStorage.getItem(REMARKET_GUID_KEY) || generateGuid();
+   					    guidField.value = quoteGuid;
+    					sessionStorage.setItem(REMARKET_GUID_KEY, quoteGuid);
+
+    			 const email = (document.getElementById('contact-form-3-email').value || '').trim();
+    				if (email && typeof hashEmailSHA256 === 'function') {
+   						   hashEmailSHA256(email).then(function (hash) {
+      					   quoteHashedEmail = hash;
+     					   sessionStorage.setItem(REMARKET_EMAIL_KEY, hash);
+    				  }).catch(function (err) {
+     				   console.warn('Could not hash quote email:', err);
+     			 });
+    		}
+		  });
+
+ 		 iframe.addEventListener('load', function () {
+  		  if (!formSubmitted) return; // Ignore initial about:blank load
+
+ 		   formSubmitted = false;
+  		   const guid = quoteGuid || sessionStorage.getItem(REMARKET_GUID_KEY) || '';
+    	   const hashedEmail = quoteHashedEmail || sessionStorage.getItem(REMARKET_EMAIL_KEY) || '';
+
+    	  updateFormSubmissionEvent(iframe.id, guid, hashedEmail);
+   		  setTimeout(function () {
+    		  window.location.href = 'https://remarketabletemplateaepdinika.netlify.app/thank-you-page.html';
+    	 }, 1500);
+  		});
+		</script>
+				/*<script>
  				 const form = document.getElementById('getQuoteForm');
 				 const loadingMessage = document.getElementById('loadingMessage');
   				 const iframe = document.querySelector('iframe[name="hidden_iframe"]');
@@ -353,7 +403,7 @@
       					window.location.href = 'https://remarketabletemplateaepdinika.netlify.app/thank-you-page.html';
    					 }, 1500);
  					 });
-				</script>
+				</script>*/
                 </div>
               </div>
             </div>
